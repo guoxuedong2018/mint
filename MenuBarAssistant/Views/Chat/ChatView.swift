@@ -191,8 +191,9 @@ struct ChatView: View {
                 }
 
                 // 正文（Markdown 渲染）
+                // 修复未闭合代码块防止整段文字变成 code 样式
                 if !chatVM.currentStreamingText.isEmpty {
-                    Markdown(chatVM.currentStreamingText)
+                    Markdown(fixStreamingMarkdown(chatVM.currentStreamingText))
                         .markdownTheme(.compact)
                         .textSelection(.enabled)
                         .padding(.horizontal, 10)
@@ -204,6 +205,14 @@ struct ChatView: View {
             Spacer(minLength: 40)
         }
         .padding(.horizontal, 8)
+    }
+
+    /// 补全流式文本中未关闭的代码围栏，避免 Markdown 将后续内容全部渲染为 code
+    private func fixStreamingMarkdown(_ text: String) -> String {
+        let fenceCount = text.components(separatedBy: "\n").filter {
+            $0.trimmingCharacters(in: .whitespaces).hasPrefix("```")
+        }.count
+        return fenceCount % 2 == 1 ? text + "\n```" : text
     }
 
     // MARK: - Actions

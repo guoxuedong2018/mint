@@ -75,9 +75,10 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("深度思考")
                                 .font(.system(size: 12, weight: .medium))
-                            Text("开启后模型会先进行推理再回答（需模型支持）")
+                            Text("向请求附加 enable_thinking=true 并强制 temperature=1（适用于 Qwen QwQ、Qwen3 等支持扩展推理的模型）")
                                 .font(.system(size: 10))
                                 .foregroundColor(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .toggleStyle(.switch)

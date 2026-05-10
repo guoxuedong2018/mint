@@ -13,7 +13,8 @@ struct ChatCompletionRequest: Codable {
         self.model = model
         self.messages = messages
         self.stream = stream
-        self.temperature = temperature
+        // Qwen QwQ / similar thinking models require temperature=1.0; ignore caller value when thinking is on
+        self.temperature = enableThinking ? 1.0 : temperature
         self.enable_thinking = enableThinking ? true : nil
     }
 }
